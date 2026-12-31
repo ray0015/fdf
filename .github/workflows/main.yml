@@ -1,4 +1,4 @@
-name: 🚀 High-Speed Windows RDP (8-Core Beast)
+name: 🚀 High-Speed Windows RDP (16-Core Beast via Tailscale)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-8-core
+    runs-on: windows-16-core
     timeout-minutes: 360
 
     steps:
@@ -31,13 +31,22 @@ jobs:
         Start-Sleep -Seconds 3
         $ip = (& $tailscaleExe ip -4 | Select-Object -First 1).Trim()
 
-        Write-Host "RDP IP: $ip"
-        Write-Host "Username: runneradmin"
-        Write-Host "Password: Password123!"
+        Write-Host ""
+        Write-Host "==================================================================" -ForegroundColor Cyan
+        Write-Host "🎉 WINDOWS RDP 16-CORE READY!" -ForegroundColor Green
+        Write-Host "==================================================================" -ForegroundColor Cyan
+        Write-Host "🖥️  RDP IP Address : $ip" -ForegroundColor Yellow
+        Write-Host "👤  Username       : runneradmin" -ForegroundColor White
+        Write-Host "🔑  Password       : Password123!" -ForegroundColor White
+        Write-Host "⚡  Hardware       : 16 vCPU / 64 GB RAM" -ForegroundColor Green
+        Write-Host "⏱️  Duration       : 6 Hours (Max Limit)" -ForegroundColor Magenta
+        Write-Host "==================================================================" -ForegroundColor Cyan
+        Write-Host ""
 
         "RDP IP: $ip" | Out-File $env:GITHUB_STEP_SUMMARY -Append
         "Username: runneradmin" | Out-File $env:GITHUB_STEP_SUMMARY -Append
         "Password: Password123!" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+        "Hardware: 16 vCPU / 64 GB RAM" | Out-File $env:GITHUB_STEP_SUMMARY -Append
 
     - name: ⏳ Keep-Alive Runner (Up to 6 Hours Active)
       run: |
@@ -45,6 +54,6 @@ jobs:
         for ($i = 1; $i -le $totalMinutes; $i++) {
             Start-Sleep -Seconds 60
             if ($i % 10 -eq 0) {
-                Write-Host "🟢 Windows RDP Active: $i / $totalMinutes minutes"
+                Write-Host "🟢 Windows RDP 16-Core Active: $i / $totalMinutes minutes"
             }
         }
